@@ -1,0 +1,57 @@
+[
+  {
+    "id": "20260320-0621-ft-1",
+    "time": "2026-03-20T06:21:00Z",
+    "source": "FT",
+    "stream": "World & Markets",
+    "domain": ["Energy"],
+    "chokepoint": ["T-02 Hormuz"],
+    "priority": "High",
+    "title": "Iran tanker strikes send Brent above $110",
+    "url": "https://www.ft.com/"
+  },
+  {
+    "id": "20260320-0615-rtr-1",
+    "time": "2026-03-20T06:15:00Z",
+    "source": "Reuters",
+    "stream": "World & Markets",
+    "domain": ["Rates"],
+    "chokepoint": [],
+    "priority": "High",
+    "title": "Fed officials push back on pace of 2026 rate cuts",
+    "url": "https://www.reuters.com/"
+  },
+  {
+    "id": "20260320-0608-wsj-1",
+    "time": "2026-03-20T06:08:00Z",
+    "source": "WSJ",
+    "stream": "Cyphera",
+    "domain": ["Compute"],
+    "chokepoint": ["C-03 Export Control"],
+    "priority": "High",
+    "title": "US tightens AI chip export rules for Gulf buyers",
+    "url": "https://www.wsj.com/"
+  },
+  {
+    "id": "20260320-0555-mod-1",
+    "time": "2026-03-20T05:55:00Z",
+    "source": "UK MoD",
+    "stream": "Cyphera",
+    "domain": ["Sensing"],
+    "chokepoint": ["S-01 ISR"],
+    "priority": "Med",
+    "title": "UK awards £450m multi-domain ISR contract",
+    "url": "https://www.gov.uk/government/organisations/ministry-of-defence"
+  },
+  {
+    "id": "20260320-0542-sig-1",
+    "time": "2026-03-20T05:42:00Z",
+    "source": "GDELT",
+    "stream": "Signals",
+    "domain": ["Trade"],
+    "chokepoint": ["D-01 Red Sea"],
+    "priority": "High",
+    "title": "Red Sea incident count hits new 30-day high",
+    "url": "https://www.gdeltproject.org/"
+  }
+]
