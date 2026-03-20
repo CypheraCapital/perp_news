@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cyphera Terminal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- BASIC STYLES -->
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-panel: #111319;
+      --bg-panel-soft: #181b24;
+      --accent: #37c0ff;
+      --accent-soft: rgba(55,192,255,0.12);
+      --danger: #ff4d6a;
+      --text-main: #f5f7ff;
+      --text-soft: #9ba0b8;
+      --border: #272b3a;
+      --font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(circle at top, #111524 0, #050608 55%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 10px 18px;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #151827, #090b11);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.55);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .meta {
+      font-size: 11px;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      margin-top: 7px;
+      border-radius: 999px;
+      background: rgba(5,7,12,0.95);
+      border: 1px solid var(--border);
+      padding: 2px;
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 6px 4px;
+      font-size: 11px;
+      cursor: pointer;
+      border-radius: 999px;
+      color: var(--text-soft);
+      user-select: none;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, #1d222f, #141824);
+      color: var(--text-main);
+      box-shadow: 0 0 0 1px rgba(55,192,255,0.5);
+    }
+
+    /* FILTERS */
+    .filters {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10px;
+    }
+    .chip {
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(10,12,18,0.9);
+      color: var(--text-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(55,192,255,0.9);
+    }
+
+    /* PANELS */
+    .panels {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    @media (min-width: 900px) {
+      .panels {
+        grid-template-columns: 1.2fr 1.1fr 0.9fr;
+        align-items: flex-start;
+      }
+    }
+    .panel {
+      background: rgba(8,10,18,0.96);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 8px 8px 4px;
+      min-height: 80px;
+    }
+    .panel-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-title span {
+      color: var(--text-main);
+    }
+
+    .empty {
+      font-size: 11px;
+      color: var(--text-soft);
+      padding: 6px;
+      font-style: italic;
+    }
+
+    /* ITEMS */
+    .item {
+      padding: 6px 6px 5px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, #10131c, #090b12);
+      border: 1px solid rgba(39,43,58,0.9);
+    }
+    .item.low {
+      opacity: 0.5;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+    .item-left {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .src {
+      padding: 1px 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    .pill {
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pill-world { background: rgba(55,192,255,0.16); color: #7fd6ff; }
+    .pill-cyph  { background: rgba(82,255,163,0.14); color: #93ffbc; }
+    .pill-sig   { background: rgba(255,77,106,0.18); color: #ff9cab; }
+
+    .time {
+      font-size: 9px;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .headline {
+      font-size: 12px;
+      margin-bottom: 3px;
+      color: var(--text-main);
+    }
+    .meta-row {
+      font-size: 9px;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .tag {
+      padding: 1px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(73,78,101,0.8);
+    }
+    .tag-domain { color: #f5f7ff; border-color: rgba(122,129,172,0.9); }
+    .tag-choke  { color: #ffb36b; border-color: rgba(255,179,107,0.9); }
+    .tag-prio-high {
+      color: var(--danger);
+      border-color: rgba(255,77,106,0.9);
+    }
+
+    /* SIGNALS HEAT */
+    .heat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      margin-bottom: 5px;
+    }
+    .heat-label {
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .heat-bar {
+      flex: 1;
+      margin-left: 6px;
+      height: 5px;
+      border-radius: 999px;
+      background: #171924;
+      overflow: hidden;
+    }
+    .heat-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffc36b, #ff4d6a);
+      width: 40%;
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--text-soft);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="title-row">
+        <div class="title">Cyphera Terminal</div>
+        <div class="badge" id="presetBadge">AM / PM Brief</div>
+      </div>
+      <div class="meta">
+        <span id="presetMeta">Preset: Brief (last 12h · priority ≤ Med)</span>
+        <span id="syncMeta">Last sync: —</span>
+      </div>
+      <div class="tabs">
+        <div class="tab active" data-tab="brief">Brief</div>
+        <div class="tab" data-tab="world">World</div>
+        <div class="tab" data-tab="cyphera">Cyphera</div>
+        <div class="tab" data-tab="signals">Signals</div>
+      </div>
+      <div class="filters">
+        <div class="chip active" data-filter="all">All</div>
+        <div class="chip" data-filter="high">High impact</div>
+        <div class="chip" data-filter="energy">Energy</div>
+        <div class="chip" data-filter="rates">Rates</div>
+        <div class="chip" data-filter="compute">Compute</div>
+      </div>
+    </header>
+
+    <!-- PANELS -->
+    <main class="panels">
+      <!-- World & Markets -->
+      <section class="panel" data-panel="world">
+        <div class="panel-title">
+          <span>World &amp; Markets</span>
+          <small id="worldCount">0 items</small>
+        </div>
+        <div id="worldList"></div>
+      </section>
+
+      <!-- Cyphera -->
+      <section class="panel" data-panel="cyphera">
+        <div class="panel-title">
+          <span>Cyphera</span>
+          <small id="cyphCount">0 items</small>
+        </div>
+        <div id="cyphList"></div>
+      </section>
+
+      <!-- Signals -->
+      <section class="panel" data-panel="signals">
+        <div class="panel-title">
+          <span>Signals</span>
+          <small id="sigCount">0 items</small>
+        </div>
+        <div id="signalsHeat"></div>
+      </section>
+    </main>
+
+    <div class="footer">
+      Powered by Inoreader + Cyphera filters · Static client ©
+    </div>
+  </div>
+
+  <!-- APP LOGIC -->
+  <script>
+    // ---- Configuration --------------------------------------------------
+    const FEED_URL = 'feed.json';   // adjust if you host JSON elsewhere
+    const BRIEF_HOURS = 12;         // window for Brief preset
+
+    // ---- State ----------------------------------------------------------
+    let feed = [];
+    let filteredFeed = [];
+    let activeTab = 'brief';
+    let activeFilter = 'all';
+
+    // ---- Utility functions ---------------------------------------------
+    function isoToTimeStr(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    }
+    function isoToDateStr(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function parsePresetFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const preset = params.get('preset');
+      const badge = document.getElementById('presetBadge');
+      const meta = document.getElementById('presetMeta');
+      if (preset === 'am') {
+        badge.textContent = 'AM Brief';
+        meta.textContent = 'Preset: AM Brief (last 12h · priority ≤ Med)';
+      } else if (preset === 'pm') {
+        badge.textContent = 'PM Brief';
+        meta.textContent = 'Preset: PM Brief (last 12h · priority ≤ Med)';
+      } else {
+        badge.textContent = 'Live View';
+        meta.textContent = 'Preset: Live (all · manual filters)';
+      }
+    }
+
+    // ---- Filtering logic -----------------------------------------------
+    function passesTab(item) {
+      if (activeTab === 'world') return item.stream === 'World & Markets';
+      if (activeTab === 'cyphera') return item.stream === 'Cyphera';
+      if (activeTab === 'signals') return item.stream === 'Signals';
+      // Brief: last BRIEF_HOURS and priority not Low
+      const t = new Date(item.time).getTime();
+      const cutoff = Date.now() - BRIEF_HOURS * 3600 * 1000;
+      return t >= cutoff && item.priority !== 'Low';
+    }
+
+    function passesFilter(item) {
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'high') return item.priority === 'High';
+      if (activeFilter === 'energy') return (item.domain || []).includes('Energy');
+      if (activeFilter === 'rates') return (item.domain || []).includes('Rates');
+      if (activeFilter === 'compute') return (item.domain || []).includes('Compute');
+      return true;
+    }
+
+    function recomputeFiltered() {
+      filteredFeed = feed.filter(passesTab).filter(passesFilter)
+        .sort((a, b) => new Date(b.time) - new Date(a.time));
+    }
+
+    // ---- Rendering ------------------------------------------------------
+    const worldList = document.getElementById('worldList');
+    const cyphList = document.getElementById('cyphList');
+    const signalsHeat = document.getElementById('signalsHeat');
+    const worldCount = document.getElementById('worldCount');
+    const cyphCount = document.getElementById('cyphCount');
+    const sigCount = document.getElementById('sigCount');
+
+    function render() {
+      recomputeFiltered();
+      worldList.innerHTML = '';
+      cyphList.innerHTML = '';
+      signalsHeat.innerHTML = '';
+
+      const worldItems = filteredFeed.filter(i => i.stream === 'World & Markets');
+      const cyphItems  = filteredFeed.filter(i => i.stream === 'Cyphera');
+      const sigItems   = filteredFeed.filter(i => i.stream === 'Signals');
+
+      worldCount.textContent = worldItems.length + ' items';
+      cyphCount.textContent  = cyphItems.length + ' items';
+      sigCount.textContent   = sigItems.length + ' items';
+
+      if (!worldItems.length) worldList.innerHTML = '<div class="empty">No items in view.</div>';
+      if (!cyphItems.length)  cyphList.innerHTML  = '<div class="empty">No items in view.</div>';
+      if (!sigItems.length)   signalsHeat.innerHTML = '<div class="empty">No signals in view.</div>';
+
+      worldItems.forEach(i => worldList.appendChild(renderItem(i)));
+      cyphItems.forEach(i => cyphList.appendChild(renderItem(i)));
+
+      renderSignals(sigItems);
+    }
+
+    function renderItem(item) {
+      const div = document.createElement('div');
+      div.className = 'item' + (item.priority === 'Low' ? ' low' : '');
+      const timeStr = isoToTimeStr(item.time);
+      const streamClass =
+        item.stream === 'World & Markets' ? 'pill-world' :
+        item.stream === 'Cyphera' ? 'pill-cyph' : 'pill-sig';
+
+      const domains = (item.domain || []).map(d =>
+        `<span class="tag tag-domain">${d}</span>`).join('');
+      const chokes = (item.chokepoint || []).map(c =>
+        `<span class="tag tag-choke">${c}</span>`).join('');
+      const prio = item.priority === 'High'
+        ? '<span class="tag tag-prio-high">HIGH</span>'
+        : '';
+
+      div.innerHTML = `
+        <div class="item-header">
+          <div class="item-left">
+            <span class="src">${item.source || ''}</span>
+            <span class="pill ${streamClass}">${item.stream}</span>
+          </div>
+          <div class="time">${timeStr}</div>
+        </div>
+        <div class="headline">
+          <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer">${item.title || ''}</a>
+        </div>
+        <div class="meta-row">
+          ${domains}${chokes}${prio}
+        </div>
+      `;
+      return div;
+    }
+
+    function renderSignals(items) {
+      if (!items.length) return;
+      const byChoke = {};
+      items.forEach(i => {
+        const cps = (i.chokepoint && i.chokepoint.length) ? i.chokepoint : ['Unassigned'];
+        cps.forEach(cp => {
+          byChoke[cp] = (byChoke[cp] || 0) + 1;
+        });
+      });
+
+      Object.entries(byChoke).forEach(([cp, count]) => {
+        const row = document.createElement('div');
+        row.className = 'heat-row';
+        const pct = Math.min(100, 20 + count * 20); // crude scaling
+        row.innerHTML = `
+          <div class="heat-label">${cp}</div>
+          <div class="heat-bar"><div class="heat-fill" style="width:${pct}%"></div></div>
+        `;
+        signalsHeat.appendChild(row);
+      });
+
+      // Raw signal items below heat
+      items.forEach(i => signalsHeat.appendChild(renderItem(i)));
+    }
+
+    // ---- Tabs & filters -------------------------------------------------
+    const tabs = document.querySelectorAll('.tab');
+    const chips = document.querySelectorAll('.chip');
+    const panels = {
+      brief: document.querySelectorAll('.panel'),
+      world: [document.querySelector('[data-panel="world"]')],
+      cyphera: [document.querySelector('[data-panel="cyphera"]')],
+      signals: [document.querySelector('[data-panel="signals"]')]
+    };
+
+    function setTab(tab) {
+      activeTab = tab;
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+      if (tab === 'brief') {
+        document.querySelectorAll('.panel').forEach(p => p.style.display = 'block');
+      } else {
+        panels[tab].forEach(p => p.style.display = 'block');
+      }
+      render();
+    }
+    tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+
+    chips.forEach(c => c.addEventListener('click', () => {
+      activeFilter = c.dataset.filter;
+      chips.forEach(x => x.classList.toggle('active', x === c));
+      render();
+    }));
+
+    // ---- Data loading ---------------------------------------------------
+    async function loadFeed() {
+      const syncMeta = document.getElementById('syncMeta');
+      try {
+        const res = await fetch(FEED_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error('feed.json must be an array');
+        feed = data;
+        syncMeta.textContent = 'Last sync: ' + isoToDateStr(new Date().toISOString());
+      } catch (e) {
+        // Fallback to demo data
+        console.warn('Using demo data:', e.message);
+        syncMeta.textContent = 'Last sync: demo data';
+        feed = getDemoFeed();
+      }
+      render();
+    }
+
+    function getDemoFeed() {
+      return [
+        {
+          id: "1",
+          time: "2026-03-20T06:21:00Z",
+          source: "FT",
+          stream: "World & Markets",
+          domain: ["Energy"],
+          chokepoint: ["T-02 Hormuz"],
+          priority: "High",
+          title: "Iran tanker strikes send Brent above $110",
+          url: "https://example.com/1"
+        },
+        {
+          id: "2",
+          time: "2026-03-20T06:15:00Z",
+          source: "Reuters",
+          stream: "World & Markets",
+          domain: ["Rates"],
+          chokepoint: [],
+          priority: "High",
+          title: "Fed officials push back on pace of 2026 rate cuts",
+          url: "https://example.com/2"
+        },
+        {
+          id: "3",
+          time: "2026-03-20T06:08:00Z",
+          source: "WSJ",
+          stream: "Cyphera",
+          domain: ["Compute"],
+          chokepoint: ["C-03 Export Control"],
+          priority: "High",
+          title: "US tightens AI chip export rules for Gulf buyers",
+          url: "https://example.com/3"
+        },
+        {
+          id: "4",
+          time: "2026-03-20T05:55:00Z",
+          source: "UK MoD",
+          stream: "Cyphera",
+          domain: ["Sensing"],
+          chokepoint: ["S-01 ISR"],
+          priority: "Med",
+          title: "UK awards £450m multi-domain ISR contract",
+          url: "https://example.com/4"
+        },
+        {
+          id: "5",
+          time: "2026-03-20T05:42:00Z",
+          source: "GDELT",
+          stream: "Signals",
+          domain: ["Trade"],
+          chokepoint: ["D-01 Red Sea"],
+          priority: "High",
+          title: "Red Sea incident count hits new 30-day high",
+          url: "https://example.com/5"
+        }
+      ];
+    }
+
+    // ---- Init -----------------------------------------------------------
+    parsePresetFromQuery();
+    setTab('brief');
+    loadFeed();
+  </script>
+</body>
+</html>
