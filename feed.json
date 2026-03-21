@@ -1,57 +1,136 @@
 [
   {
-    "id": "20260320-0621-ft-1",
-    "time": "2026-03-20T06:21:00Z",
+    "id": "20260321-0621-ft-1",
+    "time": "2026-03-21T06:21:00Z",
     "source": "FT",
     "stream": "World & Markets",
     "domain": ["Energy"],
     "chokepoint": ["T-02 Hormuz"],
     "priority": "High",
-    "title": "Iran tanker strikes send Brent above $110",
+    "title": "Iran tanker strikes send Brent above $110 as Hormuz traffic disrupted",
     "url": "https://www.ft.com/"
   },
   {
-    "id": "20260320-0615-rtr-1",
-    "time": "2026-03-20T06:15:00Z",
+    "id": "20260321-0615-rtr-1",
+    "time": "2026-03-21T06:15:00Z",
     "source": "Reuters",
     "stream": "World & Markets",
     "domain": ["Rates"],
     "chokepoint": [],
     "priority": "High",
-    "title": "Fed officials push back on pace of 2026 rate cuts",
+    "title": "Fed officials push back on pace of 2026 rate cuts as oil fuels inflation worries",
     "url": "https://www.reuters.com/"
   },
   {
-    "id": "20260320-0608-wsj-1",
-    "time": "2026-03-20T06:08:00Z",
+    "id": "20260321-0609-wsj-1",
+    "time": "2026-03-21T06:09:00Z",
     "source": "WSJ",
+    "stream": "World & Markets",
+    "domain": ["Credit"],
+    "chokepoint": [],
+    "priority": "Med",
+    "title": "High-yield spreads widen on Iran war and higher-for-longer rate bets",
+    "url": "https://www.wsj.com/"
+  },
+  {
+    "id": "20260321-0603-ft-uk-1",
+    "time": "2026-03-21T06:03:00Z",
+    "source": "FT UK",
+    "stream": "World & Markets",
+    "domain": ["Rates"],
+    "chokepoint": [],
+    "priority": "Med",
+    "title": "Gilt yields rise as Bank of England tempers expectations for 2026 cuts",
+    "url": "https://www.ft.com/"
+  },
+
+  {
+    "id": "20260321-0558-fr-1",
+    "time": "2026-03-21T05:58:00Z",
+    "source": "Fed Register",
     "stream": "Cyphera",
     "domain": ["Compute"],
     "chokepoint": ["C-03 Export Control"],
     "priority": "High",
-    "title": "US tightens AI chip export rules for Gulf buyers",
-    "url": "https://www.wsj.com/"
+    "title": "BIS tightens export controls on advanced AI accelerators to Gulf states",
+    "url": "https://www.federalregister.gov/"
   },
   {
-    "id": "20260320-0555-mod-1",
-    "time": "2026-03-20T05:55:00Z",
+    "id": "20260321-0555-mod-1",
+    "time": "2026-03-21T05:55:00Z",
     "source": "UK MoD",
     "stream": "Cyphera",
     "domain": ["Sensing"],
     "chokepoint": ["S-01 ISR"],
-    "priority": "Med",
-    "title": "UK awards £450m multi-domain ISR contract",
+    "priority": "High",
+    "title": "UK awards £450m multi-domain ISR and space situational awareness contract",
     "url": "https://www.gov.uk/government/organisations/ministry-of-defence"
   },
   {
-    "id": "20260320-0542-sig-1",
-    "time": "2026-03-20T05:42:00Z",
+    "id": "20260321-0550-spacenews-1",
+    "time": "2026-03-21T05:50:00Z",
+    "source": "SpaceNews",
+    "stream": "Cyphera",
+    "domain": ["Sensing"],
+    "chokepoint": ["S-02 LEO Constellations"],
+    "priority": "Med",
+    "title": "Allied LEO constellation operator reports increased military tasking over Gulf",
+    "url": "https://spacenews.com/"
+  },
+  {
+    "id": "20260321-0547-defense-1",
+    "time": "2026-03-21T05:47:00Z",
+    "source": "Defense News",
+    "stream": "Cyphera",
+    "domain": ["Trade", "Energy"],
+    "chokepoint": ["T-02 Hormuz", "E-03 LNG"],
+    "priority": "Med",
+    "title": "US DoD seeks proposals for maritime ISR and subsea monitoring in Hormuz and Red Sea",
+    "url": "https://www.defensenews.com/"
+  },
+
+  {
+    "id": "20260321-0542-gdelt-1",
+    "time": "2026-03-21T05:42:00Z",
     "source": "GDELT",
     "stream": "Signals",
     "domain": ["Trade"],
     "chokepoint": ["D-01 Red Sea"],
     "priority": "High",
-    "title": "Red Sea incident count hits new 30-day high",
+    "title": "Red Sea incident count hits new 30-day high amid missile and drone attacks",
     "url": "https://www.gdeltproject.org/"
+  },
+  {
+    "id": "20260321-0539-lloyds-1",
+    "time": "2026-03-21T05:39:00Z",
+    "source": "Lloyd's List",
+    "stream": "Signals",
+    "domain": ["Trade"],
+    "chokepoint": ["T-02 Hormuz"],
+    "priority": "High",
+    "title": "War-risk premiums for tankers transiting Hormuz surge to multi-year highs",
+    "url": "https://www.lloydslist.com/"
+  },
+  {
+    "id": "20260321-0535-cisa-1",
+    "time": "2026-03-21T05:35:00Z",
+    "source": "CISA",
+    "stream": "Signals",
+    "domain": ["Energy"],
+    "chokepoint": ["E-05 UK Grid"],
+    "priority": "Med",
+    "title": "CISA and NCSC issue joint advisory on OT malware targeting power grid operators",
+    "url": "https://www.cisa.gov/"
+  },
+  {
+    "id": "20260321-0532-recorded-1",
+    "time": "2026-03-21T05:32:00Z",
+    "source": "Recorded Future",
+    "stream": "Signals",
+    "domain": ["Data"],
+    "chokepoint": ["D-03 Financial Messaging"],
+    "priority": "Med",
+    "title": "New ransomware campaign observed against SWIFT-connected financial institutions",
+    "url": "https://www.recordedfuture.com/"
   }
 ]
